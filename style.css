@@ -220,7 +220,7 @@ body {
   margin-top: auto;
   margin-bottom: auto;
   max-width: 17ch;            /* larghezza massima: 17 caratteri circa */
-  font-size: 1.75rem;         /* dimensione del titolo */
+  font-size: 1.50rem;         /* dimensione del titolo */
   font-weight: 400;
   line-height: 1.22;
   letter-spacing: -.01em;
