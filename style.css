@@ -191,7 +191,7 @@ body {
 /* "UNIVERSITÀ TELEMATICA PEGASO" */
 .uni {
   margin-top: 4.2dvh;         /* distanza dal logo */
-  font-size: .95rem;
+  font-size: 20px;
   font-weight: 700;           /* 700 = grassetto */
   letter-spacing: .02em;      /* spazio tra le lettere */
 }
@@ -199,7 +199,7 @@ body {
 /* "Corso di laurea in" e "Insegnamento di" */
 .course {
   margin-top: 6dvh;
-  font-size: .92rem;
+  font-size: 20px;             /* dimensione del testo */
   line-height: 1.55;          /* altezza della riga */
   color: var(--ink-soft);     /* grigio */
 }
@@ -212,15 +212,15 @@ body {
   display: block;             /* va su una riga propria */
   font-weight: 400;           /* 400 = normale */
   color: var(--ink);
-  font-size: 1rem;
+  font-size: 20px;
 }
 
 /* Titolo della tesi: si posiziona da solo al centro dello spazio libero */
 .title {
   margin-top: auto;
   margin-bottom: auto;
-  max-width: 17ch;            /* larghezza massima: 17 caratteri circa */
-  font-size: 1.50rem;         /* dimensione del titolo */
+  max-width: 20ch;            /* larghezza massima: 17 caratteri circa */
+  font-size: 1.75rem;         /* dimensione del titolo */
   font-weight: 400;
   line-height: 1.22;
   letter-spacing: -.01em;
@@ -231,9 +231,19 @@ body {
 .title::after {
   content: "";
   display: block;
-  width: 2.6rem;              /* lunghezza della linea */
+  width: 3rem;              /* lunghezza della linea */
   height: 2px;                /* spessore della linea */
-  margin: 2.2dvh auto 0;
+  margin: 2.5dvh auto 0;
+  background: var(--bordeaux);
+}
+
+/* Piccola linea bordeaux SOPRA il titolo */
+.title::before {
+  content: "";
+  display: block;
+  width: 3rem;              /* lunghezza della linea */
+  height: 2px;                /* spessore della linea */
+  margin: 0 auto 2.5dvh;      /* spazio sotto la linea, tra linea e titolo */
   background: var(--bordeaux);
 }
 
@@ -306,7 +316,13 @@ body {
   margin-bottom: 1rem;        /* spazio tra un paragrafo e l'altro */
 }
 
-
+/* Ogni gruppo di ringraziamento (genitori, sorella, fidanzata) */
+.dedica {
+  margin-bottom: 1.8rem;     /* spazio tra un gruppo e il successivo */
+}
+.dedica p {
+  margin-bottom: .25rem;     /* spazio tra le righe dello stesso gruppo */
+}
 /* ============================================================
    6. PULSANTI "SCORRI" E "INDIETRO"
    ============================================================ */
