@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+
+<!--
+  ============================================================
+  INDEX.HTML  =  I CONTENUTI (testi, logo, pagine)
+  ============================================================
+  Questo file contiene SOLO la struttura e i testi.
+    - style.css  -> l'aspetto (colori, dimensioni, effetto carta)
+    - script.js  -> il comportamento (giro pagina, pulsanti, link al sito)
+
+  COSA PUOI CAMBIARE QUI:
+    - I testi dentro i tag <p>, <h1>, <h2>, <b>
+    - Il nome del logo (riga <img>)
+  Non toccare le parti con class="sheet", "face", "shade":
+  servono all'effetto pagina.
+  ============================================================
+-->
+
+<!-- Adatta la pagina al telefono e blocca lo zoom accidentale -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+
+<!-- Colore della barra del browser sul telefono -->
+<meta name="theme-color" content="#2b2326">
+
+<!-- Titolo che compare nella scheda del browser -->
+<title>Digital Project Work · Feudi di San Gregorio</title>
+
+<!-- Collega il foglio di stile -->
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Il "palcoscenico" contiene tutti i fogli della tesi -->
+<main class="stage" id="stage">
+
+  <!-- =====================================================
+       PAGINA 1: FRONTESPIZIO
+       ===================================================== -->
+  <section class="sheet" aria-label="Pagina 1">
+
+    <!-- FRONTE del foglio (quello che si legge) -->
+    <div class="face front">
+      <div class="cover">
+
+        <!-- Logo: il file deve stare nella cartella img -->
+        <img class="cover-logo" src="img/logo-pegaso.png" alt="Università Telematica Pegaso">
+
+        <!-- Nome dell'università -->
+        <p class="uni">UNIVERSITÀ TELEMATICA PEGASO</p>
+
+        <!-- Corso di laurea: la scritta grigia è la riga normale,
+             il nome del corso è dentro <strong> -->
+        <p class="course">Corso di laurea in<strong>Informatica per le aziende digitali</strong></p>
+
+        <!-- Insegnamento -->
+        <p class="course">Insegnamento di<strong>Tecnologia web per la sostenibilità d’impresa</strong></p>
+
+        <!-- Titolo della tesi -->
+        <h1 class="title">Feudi di San Gregorio e l’impegno per l’Irpinia</h1>
+
+        <!-- Relatore a sinistra e candidato a destra -->
+        <div class="people">
+          <div class="left">
+            <b>RELATORE:</b>
+            Prof. Francesca Righetti
+          </div>
+          <div class="right">
+            <b>CANDIDATO:</b>
+            Antonio Penna<br>
+            Matr. 0312300402
+          </div>
+        </div>
+
+        <!-- Anno accademico (<br> = va a capo) -->
+        <p class="year">Anno Accademico<br>2025/2026</p>
+      </div>
+
+      <!-- Pulsante SCORRI: porta alla pagina 2 -->
+      <button class="nav-btn next" type="button" aria-label="Scorri alla pagina successiva">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <!-- RETRO del foglio (bianco, si vede solo durante il giro) -->
+    <div class="face back"></div>
+
+    <!-- Ombra sul foglio quando è coperto da un altro -->
+    <div class="shade"></div>
+  </section>
+
+
+  <!-- =====================================================
+       PAGINA 2: RINGRAZIAMENTI
+       ===================================================== -->
+  <section class="sheet waiting" aria-label="Pagina 2">
+    <div class="face front">
+      <div class="text-page">
+        <h2>Ringraziamenti</h2>
+
+        <div class="dedica">
+          <p>Ai miei genitori Silvana e Nicola</p>
+          <p>Per essere stati, in ogni momento, un punto di riferimento costante e una guida sicura</p>
+        </div>
+
+        <div class="dedica">
+          <p>A mia sorella Iolanda</p>
+          <p>Per la pazienza con cui ascolti le "prediche" e per le volte in cui, dimostri di essere tu la sorella maggiore.</p>
+        </div>
+
+        <div class="dedica">
+          <p>Ad Elisa fidanzata e compagna di viaggio</p>
+          <p>Per aver creduto nelle mie capacità, anche prima che lo facessi io.</p>
+        </div>
+      </div>
+      
+      <!-- Pulsante INDIETRO: torna alla pagina 1 -->
+      <button class="nav-btn prev" type="button" aria-label="Torna alla pagina precedente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+
+      <!-- Pulsante SCORRI: porta alla pagina 3 -->
+      <button class="nav-btn next" type="button" aria-label="Scorri alla pagina successiva">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="face back"></div>
+    <div class="shade"></div>
+  </section>
+
+
+  <!-- =====================================================
+       PAGINA 3: TEMA DELLA TESI
+       ===================================================== -->
+  <section class="sheet waiting" aria-label="Pagina 3">
+    <div class="face front">
+      <div class="text-page">
+
+        <!-- Titolo della pagina -->
+        <h2>Tecnologia web per la sostenibilità d’impresa</h2>
+        <p>Obbiettivo: Sviluppo di una pagina web per il download dei report di sostenibilità di un’impresa del settore primario</p>
+        <p>Titolo: Feudi di San Gregorio e l’impegno per l’Irpinia</p>
+  
+      </div>
+
+      <!-- Pulsante INDIETRO: torna alla pagina 2 -->
+      <button class="nav-btn prev" type="button" aria-label="Torna alla pagina precedente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+
+      <!-- Ultimo SCORRI: apre il sito del progetto
+           (l'indirizzo si imposta in script.js) -->
+      <button class="nav-btn next" type="button" aria-label="Apri il sito del progetto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="face back"></div>
+    <div class="shade"></div>
+  </section>
+
+</main>
+
+<!-- Collega il file con il comportamento dei pulsanti.
+     Deve stare in fondo, dopo tutte le pagine. -->
+<script src="script.js"></script>
+</body>
+</html>

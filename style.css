@@ -90,11 +90,12 @@ body {
   will-change: transform;
 }
 
-/* ORDINE DEI FOGLI: la pagina 1 sta sopra a tutte, poi la 2, poi la 3.
+/* ORDINE DEI FOGLI: la pagina 1 sta sopra a tutte, poi la 2, la 3 e la 4.
    Se aggiungi una pagina, aggiungi qui una riga con un numero più basso. */
-.sheet:nth-child(1) { z-index: 30; }
-.sheet:nth-child(2) { z-index: 20; }
-.sheet:nth-child(3) { z-index: 10; }
+.sheet:nth-child(1) { z-index: 40; }
+.sheet:nth-child(2) { z-index: 30; }
+.sheet:nth-child(3) { z-index: 20; }
+.sheet:nth-child(4) { z-index: 10; }
 
 /* Foglio già girato (classe aggiunta da script.js) */
 .sheet.flipped { transform: rotateY(-180deg); }
@@ -389,10 +390,182 @@ body {
 
 
 /* ============================================================
-   7. ACCESSIBILITÀ
+   7. PAGINA 4: IL FINALE CON LE FOGLIE
+   Frase di benvenuto, due pulsanti (sito e tesi) e le foglie
+   autunnali che cadono sopra al foglio.
+   ============================================================ */
+
+/* Contenitore del contenuto della pagina 4.
+   A sinistra e a destra 3rem di spazio, così il testo resta
+   centrato e non finisce sotto il pulsante Indietro. */
+.finale {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 13dvh)      /* sopra */
+    3rem                                              /* destra e sinistra */
+    calc(env(safe-area-inset-bottom, 0px) + 14dvh);  /* sotto */
+}
+
+/* La frase in alto */
+.finale-msg {
+  font-size: 1.35rem;         /* dimensione della frase */
+  line-height: 1.45;
+  text-align: center;
+  color: var(--ink);
+}
+
+/* Piccola linea bordeaux sotto la frase */
+.finale-msg::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin: 2.2dvh auto 0;
+  background: var(--bordeaux);
+}
+
+/* I due pulsanti, uno sopra l'altro, al centro dello spazio libero */
+.choices {
+  margin: auto 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;                /* distanza tra i due pulsanti */
+}
+.choices > div { width: 100%; display: flex; justify-content: center; }
+
+/* Pulsante a forma di foglia: due angoli molto tondi, due quasi dritti */
+.choice {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  width: 100%;
+  max-width: 17rem;
+  padding: 1.15rem 1.4rem;
+  border-radius: 2.6rem .5rem 2.6rem .5rem;
+  color: #fff;
+  text-decoration: none;
+  font-size: .95rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1.3;
+  box-shadow: 0 6px 16px rgba(60, 20, 30, .28);
+  transition: transform .2s, box-shadow .2s;
+}
+.choice svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+}
+.choice:active {
+  transform: scale(.97);
+  box-shadow: 0 3px 8px rgba(60, 20, 30, .3);
+}
+.choice:focus-visible { outline: 3px solid #1f1a1c; outline-offset: 3px; }
+
+/* Colori dei due pulsanti: bordeaux per il sito, ruggine per la tesi */
+.choice-site { background: linear-gradient(135deg, #a3304b, #7a2036); }
+.choice-tesi { background: linear-gradient(135deg, #b8691f, #8a3f17); }
+
+/* ---------- Comparsa di frase e pulsanti ----------
+   Quando la pagina 4 si apre (classe "active") frase e pulsanti
+   sono nascosti sotto le foglie. Quando le foglie iniziano a cadere
+   (classe "revealed") appaiono piano piano, uno dopo l'altro.
+   Per cambiare la velocità cambia "1.6s"; i ritardi sono .4s .9s 1.3s */
+.sheet.active:not(.revealed) .reveal-item { opacity: 0; }
+.sheet.active:not(.revealed) .choice { pointer-events: none; }   /* non cliccabili finché coperti */
+
+.sheet.revealed .reveal-item { transition: opacity 1.6s ease; }
+.sheet.revealed .d1 { transition-delay: .4s; }
+.sheet.revealed .d2 { transition-delay: .9s; }
+.sheet.revealed .d3 { transition-delay: 1.3s; }
+
+
+/* ---------- Le foglie ----------
+   Le foglie vengono create da script.js (sezione 5) e stanno in
+   questo strato, sopra a tutto ma senza bloccare i tocchi. */
+.leaf-field {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;       /* il dito passa "attraverso" le foglie */
+  overflow: hidden;
+}
+
+/* Ogni foglia. --s = grandezza (in % della larghezza dello schermo),
+   --r = rotazione iniziale. Gli altri valori sono casuali (script.js). */
+.leaf {
+  position: absolute;
+  width: min(calc(var(--s) * 1vw), calc(var(--s) * 4.8px));
+  aspect-ratio: 1;
+  transform: rotate(calc(var(--r) * 1deg));
+}
+.leaf-svg { display: block; width: 100%; height: 100%; }
+
+/* Foglie del "coperchio": ricoprono la pagina all'inizio */
+/* Foglie ambient: poche foglie che continuano a cadere dopo */
+.leaf-amb { opacity: 0; }
+
+/* Mentre la pagina 4 è aperta le foglie ondeggiano piano */
+.sheet.active .leaf-svg {
+  animation: sway var(--sw, 4s) ease-in-out infinite alternate;
+}
+
+/* Quando scatta il momento "revealed" le foglie del coperchio cadono
+   (tranne quelle con la classe "stay", che restano a riposo in basso) */
+.sheet.revealed .leaf-cover:not(.stay) {
+  animation: fall var(--t) ease-in var(--d) forwards;
+}
+.sheet.revealed .leaf-amb {
+  animation: drift var(--t) linear var(--d) infinite;
+}
+
+/* Le foglie che cadono svolazzano di più, come foglie vere */
+.sheet.revealed .leaf-cover:not(.stay) .leaf-svg,
+.sheet.revealed .leaf-amb .leaf-svg {
+  animation: flutter var(--fl, 1.4s) ease-in-out infinite alternate;
+}
+
+/* Ondeggiamento lieve delle foglie ferme */
+@keyframes sway {
+  from { transform: translateX(-4px) rotate(-6deg); }
+  to   { transform: translateX(4px)  rotate(6deg); }
+}
+
+/* Svolazzo durante la caduta: oscilla, ruota e si "gira" di lato */
+@keyframes flutter {
+  from { transform: translateX(calc(var(--amp, 12px) * -1)) rotate(-24deg) scaleX(1); }
+  to   { transform: translateX(var(--amp, 12px))            rotate(24deg)  scaleX(.72); }
+}
+
+/* Caduta delle foglie del coperchio: dal punto in cui sono
+   fino fuori dallo schermo in basso */
+@keyframes fall {
+  from { transform: translate3d(0, 0, 0) rotate(calc(var(--r) * 1deg)); }
+  to   { transform: translate3d(calc(var(--dx) * 1vw), 130dvh, 0) rotate(calc((var(--r) + var(--spin)) * 1deg)); }
+}
+
+/* Caduta continua delle foglie ambient: da sopra a sotto, a ripetizione */
+@keyframes drift {
+  0%   { transform: translate3d(0, -20dvh, 0) rotate(calc(var(--r) * 1deg)); opacity: 0; }
+  8%   { opacity: .92; }
+  92%  { opacity: .92; }
+  100% { transform: translate3d(calc(var(--dx) * 1vw), 115dvh, 0) rotate(calc((var(--r) + var(--spin)) * 1deg)); opacity: 0; }
+}
+
+
+/* ============================================================
+   8. ACCESSIBILITÀ
    Chi ha disattivato le animazioni sul telefono vede il cambio
-   pagina istantaneo, senza giro.
+   pagina istantaneo, senza giro, e nessuna foglia in movimento:
+   restano solo poche foglie ferme in basso.
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
   :root { --flip-time: .01s; }
+  .leaf-cover:not(.stay), .leaf-amb { display: none; }
+  .leaf-svg { animation: none !important; }
 }

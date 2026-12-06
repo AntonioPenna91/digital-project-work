@@ -81,7 +81,6 @@
 
       <!-- Pulsante SCORRI: porta alla pagina 2 -->
       <button class="nav-btn next" type="button" aria-label="Scorri alla pagina successiva">
-        <span>Scorri</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
       </button>
     </div>
@@ -103,17 +102,17 @@
         <h2>Ringraziamenti</h2>
 
         <div class="dedica">
-          <p>A Silvana e Nicola</p>
-          <p>Per essere sempre stati un punto di riferimento costante e una guida sicura.</p>
+          <p>Ai miei genitori Silvana e Nicola</p>
+          <p>Per essere stati, in ogni momento, un punto di riferimento costante e una guida sicura</p>
         </div>
 
         <div class="dedica">
-          <p>A Iolanda</p>
-          <p>Per la pazienza navighi tra le mie "prediche", delle volte sei tu la sorella maggiore.</p>
+          <p>A mia sorella Iolanda</p>
+          <p>Per la pazienza con cui ascolti le "prediche" e per le volte in cui, dimostri di essere tu la sorella maggiore.</p>
         </div>
 
         <div class="dedica">
-          <p>Ad Elisa</p>
+          <p>Ad Elisa fidanzata e compagna di viaggio</p>
           <p>Per aver creduto nelle mie capacità, anche prima che lo facessi io.</p>
         </div>
       </div>
@@ -121,12 +120,10 @@
       <!-- Pulsante INDIETRO: torna alla pagina 1 -->
       <button class="nav-btn prev" type="button" aria-label="Torna alla pagina precedente">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-        <span>Indietro</span>
       </button>
 
       <!-- Pulsante SCORRI: porta alla pagina 3 -->
       <button class="nav-btn next" type="button" aria-label="Scorri alla pagina successiva">
-        <span>Scorri</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
       </button>
     </div>
@@ -143,25 +140,69 @@
       <div class="text-page">
 
         <!-- Titolo della pagina -->
-        <h2>Il tema della tesi</h2>
-
-        <!-- SOSTITUISCI QUESTI PARAGRAFI CON IL TUO TESTO -->
-        <p>Descrizione del tema in arrivo.</p>
-        <p>Premendo Scorri si apre il sito web del progetto.</p>
+        <h2>Tecnologia web per la sostenibilità d’impresa</h2>
+        <p>Obbiettivo: Sviluppo di una pagina web per il download dei report di sostenibilità di un’impresa del settore primario</p>
+        <p>Titolo: Feudi di San Gregorio e l’impegno per l’Irpinia</p>
+  
       </div>
 
       <!-- Pulsante INDIETRO: torna alla pagina 2 -->
       <button class="nav-btn prev" type="button" aria-label="Torna alla pagina precedente">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-        <span>Indietro</span>
       </button>
 
-      <!-- Ultimo SCORRI: apre il sito del progetto
-           (l'indirizzo si imposta in script.js) -->
-      <button class="nav-btn next" type="button" aria-label="Apri il sito del progetto">
-        <span>Scorri</span>
+      <!-- Pulsante SCORRI: porta alla pagina 4 (il finale) -->
+      <button class="nav-btn next" type="button" aria-label="Scorri alla pagina successiva">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
       </button>
+    </div>
+    <div class="face back"></div>
+    <div class="shade"></div>
+  </section>
+
+
+
+  <!-- =====================================================
+       PAGINA 4: IL FINALE (foglie autunnali + due pulsanti)
+       ===================================================== -->
+  <section class="sheet waiting" id="finale" aria-label="Pagina 4">
+    <div class="face front">
+
+      <div class="finale">
+
+        <!-- La frase di benvenuto (modificala qui) -->
+        <p class="finale-msg reveal-item d1">Grazie per essere arrivato fino a qui.<br>Ora viene la parte interessante.</p>
+
+        <div class="choices">
+
+          <!-- Pulsante 1: apre il sito in una nuova scheda.
+               L'indirizzo si imposta in script.js (SITE_URL) -->
+          <div class="reveal-item d2">
+            <a class="choice choice-site" id="link-sito" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+              <span>Visita il sito</span>
+            </a>
+          </div>
+
+          <!-- Pulsante 2: apre la tesi completa (PDF) in una nuova scheda.
+               Il file si imposta in script.js (PDF_URL) -->
+          <div class="reveal-item d3">
+            <a class="choice choice-tesi" id="link-tesi" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0 2-1.5 5-1.5 8 0v13c-3-1.5-6-1.5-8 0-2-1.5-5-1.5-8 0z"/><path d="M12 5v13"/></svg>
+              <span>Leggi la tesi completa</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Pulsante INDIETRO: torna alla pagina 3 -->
+      <button class="nav-btn prev" type="button" aria-label="Torna alla pagina precedente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+
+      <!-- Strato delle foglie: le crea script.js, qui resta vuoto -->
+      <div class="leaf-field" aria-hidden="true"></div>
     </div>
     <div class="face back"></div>
     <div class="shade"></div>
