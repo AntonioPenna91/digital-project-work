@@ -475,19 +475,19 @@ body {
    Quando la pagina 4 si apre (classe "active") frase e pulsanti
    sono nascosti sotto le foglie. Quando le foglie iniziano a cadere
    (classe "revealed") appaiono piano piano, uno dopo l'altro.
-   Per cambiare la velocità cambia "1.6s"; i ritardi sono .4s .9s 1.3s */
+   Per cambiare la velocità cambia "1.6s"; i ritardi sono 1.2s, 2.2s e 3s */
 .sheet.active:not(.revealed) .reveal-item { opacity: 0; }
 .sheet.active:not(.revealed) .choice { pointer-events: none; }   /* non cliccabili finché coperti */
 
 .sheet.revealed .reveal-item { transition: opacity 1.6s ease; }
-.sheet.revealed .d1 { transition-delay: .4s; }
-.sheet.revealed .d2 { transition-delay: .9s; }
-.sheet.revealed .d3 { transition-delay: 1.3s; }
+.sheet.revealed .d1 { transition-delay: 1.2s; }
+.sheet.revealed .d2 { transition-delay: 2.2s; }
+.sheet.revealed .d3 { transition-delay: 3s; }
 
 
 /* ---------- Le foglie ----------
-   Le foglie vengono create da script.js (sezione 5) e stanno in
-   questo strato, sopra a tutto ma senza bloccare i tocchi. */
+   Le foglie vengono create e posizionate da script.js (sezioni 3 e 4)
+   e stanno in questo strato, sopra a tutto ma senza bloccare i tocchi. */
 .leaf-field {
   position: absolute;
   inset: 0;
@@ -496,65 +496,140 @@ body {
   overflow: hidden;
 }
 
-/* Ogni foglia. --s = grandezza (in % della larghezza dello schermo),
-   --r = rotazione iniziale. Gli altri valori sono casuali (script.js). */
+/* Ogni foglia.
+   --sz = grandezza in pixel, --r = rotazione (gradi).
+   "perspective" serve a far funzionare l'inclinazione in 3D. */
 .leaf {
   position: absolute;
-  width: min(calc(var(--s) * 1vw), calc(var(--s) * 4.8px));
-  aspect-ratio: 1;
+  width: var(--sz);
+  height: var(--sz);
+  perspective: 520px;
   transform: rotate(calc(var(--r) * 1deg));
 }
-.leaf-svg { display: block; width: 100%; height: 100%; }
 
-/* Foglie del "coperchio": ricoprono la pagina all'inizio */
-/* Foglie ambient: poche foglie che continuano a cadere dopo */
+/* Il disegno della foglia e quello della sua ombra.
+   --tx e --ty = inclinazione in 3D (gradi): ogni foglia ha la sua,
+   quindi sembrano appoggiate o girate in modo diverso. */
+.leaf-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  transform: rotateX(calc(var(--tx) * 1deg)) rotateY(calc(var(--ty) * 1deg));
+}
+
+/* L'ombra sul foglio: parte spostata di poco, poi cambia con la caduta */
+.leaf-shadow {
+  position: absolute;
+  inset: 0;
+  perspective: 520px;
+  transform: translate(var(--s0x, 3px), var(--s0y, 5px));
+}
+
+/* Foglie in aria: invisibili finché non parte la caduta */
 .leaf-amb { opacity: 0; }
 
 /* Mentre la pagina 4 è aperta le foglie ondeggiano piano */
-.sheet.active .leaf-svg {
+.sheet.active .leaf-body {
   animation: sway var(--sw, 4s) ease-in-out infinite alternate;
 }
 
-/* Quando scatta il momento "revealed" le foglie del coperchio cadono
-   (tranne quelle con la classe "stay", che restano a riposo in basso) */
-.sheet.revealed .leaf-cover:not(.stay) {
-  animation: fall var(--t) ease-in var(--d) forwards;
+/* ---- Foglie che CADONO fuori dallo schermo ----
+   Quando scatta "revealed", dopo il loro ritardo (--d), scendono in --t secondi
+   svolazzando. L'ombra si stacca e svanisce, come se la foglia salisse dal foglio. */
+.sheet.revealed .leaf-cover:not(.rest) {
+  animation: fall var(--t) cubic-bezier(.4, 0, .8, .6) var(--d) forwards;
 }
+.sheet.revealed .leaf-cover:not(.rest) .leaf-body {
+  animation:
+    sway var(--sw, 4s) ease-in-out infinite alternate,
+    flutter var(--fl, 1.4s) ease-in-out var(--d) infinite alternate;
+}
+.sheet.revealed .leaf-cover:not(.rest) .leaf-shadow {
+  animation: shadowFall calc(var(--t) * .5) ease-out var(--d) forwards;
+}
+
+/* ---- Foglie che si POSANO sul foglio e restano ----
+   Scendono fino al punto scelto da script.js, rallentano, ondeggiano
+   sempre meno e si fermano inclinate. L'ombra si riavvicina. */
+.sheet.revealed .leaf-cover.rest {
+  animation: settle var(--t) cubic-bezier(.3, .1, .25, 1) var(--d) forwards;
+}
+.sheet.revealed .leaf-cover.rest .leaf-body {
+  animation:
+    sway var(--sw, 4s) ease-in-out infinite alternate,
+    settlepose var(--t) ease-out var(--d) forwards;
+}
+.sheet.revealed .leaf-cover.rest .leaf-shadow {
+  animation: shadowSettle var(--t) ease-out var(--d) forwards;
+}
+
+/* ---- Foglie in aria: cadono di continuo, a ripetizione ---- */
 .sheet.revealed .leaf-amb {
   animation: drift var(--t) linear var(--d) infinite;
 }
-
-/* Le foglie che cadono svolazzano di più, come foglie vere */
-.sheet.revealed .leaf-cover:not(.stay) .leaf-svg,
-.sheet.revealed .leaf-amb .leaf-svg {
+.sheet.revealed .leaf-amb .leaf-body {
   animation: flutter var(--fl, 1.4s) ease-in-out infinite alternate;
 }
 
-/* Ondeggiamento lieve delle foglie ferme */
+
+/* ---------- Movimenti (keyframes) ---------- */
+
+/* Ondeggiamento lieve delle foglie ferme (mantiene l'inclinazione 3D) */
 @keyframes sway {
-  from { transform: translateX(-4px) rotate(-6deg); }
-  to   { transform: translateX(4px)  rotate(6deg); }
+  from { transform: translateX(-4px) rotateZ(-4deg) rotateX(calc(var(--tx) * 1deg)) rotateY(calc(var(--ty) * 1deg)); }
+  to   { transform: translateX(4px)  rotateZ(4deg)  rotateX(calc(var(--tx) * 1deg)) rotateY(calc(var(--ty) * 1deg)); }
 }
 
-/* Svolazzo durante la caduta: oscilla, ruota e si "gira" di lato */
+/* Svolazzo durante la caduta: oscilla, ruota e si "gira" di lato in 3D,
+   mostrando il fianco della foglia */
 @keyframes flutter {
-  from { transform: translateX(calc(var(--amp, 12px) * -1)) rotate(-24deg) scaleX(1); }
-  to   { transform: translateX(var(--amp, 12px))            rotate(24deg)  scaleX(.72); }
+  from { transform: translateX(calc(var(--amp, 12px) * -1)) rotateZ(-22deg) rotateY(-58deg) rotateX(18deg); }
+  to   { transform: translateX(var(--amp, 12px))            rotateZ(22deg)  rotateY(58deg)  rotateX(-18deg); }
 }
 
-/* Caduta delle foglie del coperchio: dal punto in cui sono
-   fino fuori dallo schermo in basso */
+/* Caduta: dal punto in cui sta fino fuori dallo schermo in basso */
 @keyframes fall {
   from { transform: translate3d(0, 0, 0) rotate(calc(var(--r) * 1deg)); }
-  to   { transform: translate3d(calc(var(--dx) * 1vw), 130dvh, 0) rotate(calc((var(--r) + var(--spin)) * 1deg)); }
+  to   { transform: translate3d(var(--fx), var(--fy), 0) rotate(calc((var(--r) + var(--spin)) * 1deg)); }
 }
 
-/* Caduta continua delle foglie ambient: da sopra a sotto, a ripetizione */
+/* Atterraggio: dal punto di partenza al punto di riposo, ruotando fino alla posa finale */
+@keyframes settle {
+  from { transform: translate3d(0, 0, 0) rotate(calc(var(--r) * 1deg)); }
+  to   { transform: translate3d(var(--fx), var(--fy), 0) rotate(calc(var(--rf) * 1deg)); }
+}
+
+/* Posa finale: svolazzi sempre più piccoli e poi la foglia si ferma inclinata */
+@keyframes settlepose {
+  0%   { transform: translateX(-10px) rotateZ(-20deg) rotateY(-50deg) rotateX(14deg); }
+  30%  { transform: translateX(10px)  rotateZ(16deg)  rotateY(42deg)  rotateX(-12deg); }
+  60%  { transform: translateX(-5px)  rotateZ(-8deg)  rotateY(-22deg) rotateX(8deg); }
+  85%  { transform: translateX(2px)   rotateZ(3deg)   rotateY(8deg)   rotateX(-3deg); }
+  100% { transform: translateX(0)     rotateZ(0deg)   rotateX(calc(var(--tx) * 1deg)) rotateY(calc(var(--ty) * 1deg)); }
+}
+
+/* Ombra di una foglia che cade: si allontana e svanisce */
+@keyframes shadowFall {
+  from { transform: translate(var(--s0x), var(--s0y)); opacity: 1; }
+  to   { transform: translate(var(--s1x), var(--s1y)); opacity: 0; }
+}
+
+/* Ombra di una foglia che si posa: si allontana, poi torna vicina */
+@keyframes shadowSettle {
+  0%   { transform: translate(var(--s0x), var(--s0y)); opacity: 1; }
+  40%  { transform: translate(var(--s1x), var(--s1y)); opacity: .35; }
+  100% { transform: translate(var(--s2x), var(--s2y)); opacity: 1; }
+}
+
+/* Caduta continua delle foglie in aria: da sopra lo schermo a sotto */
 @keyframes drift {
-  0%   { transform: translate3d(0, -20dvh, 0) rotate(calc(var(--r) * 1deg)); opacity: 0; }
+  0%   { transform: translate3d(0, calc(var(--sz) * -1.5), 0) rotate(calc(var(--r) * 1deg)); opacity: 0; }
   8%   { opacity: .92; }
   92%  { opacity: .92; }
-  100% { transform: translate3d(calc(var(--dx) * 1vw), 115dvh, 0) rotate(calc((var(--r) + var(--spin)) * 1deg)); opacity: 0; }
+  100% { transform: translate3d(var(--fx), var(--fy), 0) rotate(calc((var(--r) + var(--spin)) * 1deg)); opacity: 0; }
 }
 
 
@@ -562,10 +637,12 @@ body {
    8. ACCESSIBILITÀ
    Chi ha disattivato le animazioni sul telefono vede il cambio
    pagina istantaneo, senza giro, e nessuna foglia in movimento:
-   restano solo poche foglie ferme in basso.
+   restano solo le foglie posate sul foglio, ferme.
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
   :root { --flip-time: .01s; }
-  .leaf-cover:not(.stay), .leaf-amb { display: none; }
-  .leaf-svg { animation: none !important; }
+  .leaf-cover:not(.rest), .leaf-amb { display: none; }
+  .leaf-cover.rest { transform: translate3d(var(--fx), var(--fy), 0) rotate(calc(var(--rf) * 1deg)); }
+  .leaf-cover.rest .leaf-shadow { transform: translate(var(--s2x), var(--s2y)); }
+  .leaf-body { animation: none !important; }
 }
